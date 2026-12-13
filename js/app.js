@@ -120,7 +120,7 @@ function screenStart() {
       </div>
       <p class="label" style="margin-top:22px">Wer bist du?</p>
       <div class="pilots">${plates}</div>
-      <button class="linkbtn" data-go="#/staffel">📋 Grössentabelle der Staffel ▸</button>
+      <button class="linkbtn" data-go="#/staffel">Grössentabelle der Staffel ▸</button>
     </main>
     <footer class="bar"><div class="sum" style="margin:0"><span>Bestellschluss</span><b>${esc(schlussText())}</b></div></footer>
   </div>`;
@@ -178,7 +178,7 @@ function screenArtikel(r) {
     ? '<div class="gruppe opt"><b>Optional</b>Kannst du über den Staffelchef mitbestellen – oder selber schauen.</div>'
     : '<div class="gruppe"><b>Grundausrüstung</b>Gehört zum Kostüm – bitte nehmen, ausser du hast es schon.</div>';
   const artikelHinweis = a.hinweis
-    ? `<div class="banner info" style="margin:12px 0 0"><b>⚠ ACHTUNG</b>${esc(a.hinweis)}</div>`
+    ? `<div class="banner info" style="margin:12px 0 0"><b>ACHTUNG</b>${esc(a.hinweis)}</div>`
     : '';
 
   let mitte, knoepfe;
@@ -243,7 +243,7 @@ function staffelPanel(p, a, wahl) {
     ${zeilen}
     ${ohne.length ? `<div class="dist empty"><span class="sz">?</span><span class="names">Ohne Vorschlag: ${ohne.map(x => esc(x.name) + (x.id === p ? ' (du)' : '')).join(', ')}</span></div>` : ''}
     <p class="legend">${erst.length ? `<b>★ Erstbestellung</b> – ${esc(erst.join(', '))}. ` : ''}Alle anderen Grössen sind Vorschläge, die wir daraus abgeleitet haben.${a.hinweis ? ` <b>${esc(a.hinweis)}</b>` : ''}</p>
-    <button class="linkbtn" data-go="#/staffel?p=${esc(p)}">📋 Ganze Grössentabelle ▸</button>
+    <button class="linkbtn" data-go="#/staffel?p=${esc(p)}">Ganze Grössentabelle ▸</button>
   </section>`;
 }
 
@@ -263,7 +263,7 @@ function screenFlugbuch(r) {
     }
     if (!s) return titel + `<button class="line open" data-go="${ziel}"><span class="nm">${esc(a.name)}</span><span class="sz">offen</span><span class="pr">–</span></button>`;
     if (!s.ja) return titel + `<button class="line off" data-go="${ziel}"><span class="nm">${esc(a.name)}</span><span class="sz">${esc(neinText(a).toLowerCase())}</span><span class="pr">${chf(a.preis)}</span></button>`;
-    const abw = a.groessen && typeof rec === 'string' && s.groesse !== rec ? `<span class="dev">✎ Vorgeschlagen war ${esc(rec)}</span>` : '';
+    const abw = a.groessen && typeof rec === 'string' && s.groesse !== rec ? `<span class="dev">Vorgeschlagen war ${esc(rec)}</span>` : '';
     return titel + `<button class="line" data-go="${ziel}"><span class="nm">${esc(a.name)}${abw}</span><span class="sz">${a.groessen ? esc(s.groesse) : '✓'}</span><span class="pr">${chf(a.preis)}</span></button>`;
   }).join('');
   const schonGesendet = stand.gesendetAm
@@ -283,7 +283,7 @@ function screenFlugbuch(r) {
     </main>
     <footer class="bar">
       ${offen.length ? `<div class="sum"><span>Noch offen</span><b>${offen.length} Artikel</b></div>` : ''}
-      <button class="btn pri" style="width:100%" data-act="absenden" ${sperre ? 'disabled' : ''}>📻 Funkspruch absetzen</button>
+      <button class="btn pri" style="width:100%" data-act="absenden" ${sperre ? 'disabled' : ''}>Funkspruch absetzen</button>
     </footer>
   </div>`;
 }
@@ -298,7 +298,7 @@ function bestellText(p) {
     const abw = a.groessen && typeof rec === 'string' && s.groesse !== rec ? ` (Vorschlag ${rec})` : '';
     return `${a.name}: ${a.groessen ? s.groesse : 'Ja'} – ${chf(a.preis)}${abw}`;
   });
-  return [`✈ ${D.config.titel.toUpperCase()} – BESTELLUNG`, `Pilot: ${pil.name}`, '', ...zeilen, '', `TOTAL CHF ${chf(summe(stand))}`,
+  return [`${D.config.titel.toUpperCase()} – BESTELLUNG`, `Pilot: ${pil.name}`, '', ...zeilen, '', `TOTAL CHF ${chf(summe(stand))}`,
     stand.bemerkung ? `Notiz: ${stand.bemerkung}` : ''].filter((z, i, l) => z !== '' || l[i - 1] !== '').join('\n').trim();
 }
 
@@ -329,8 +329,8 @@ function screenSenden(r) {
       <div class="telex">${esc(bestellText(r.p))}</div>
     </main>
     <footer class="bar"><div class="stack">
-      <button class="btn pri" data-act="absenden" ${abgelaufen() ? 'disabled' : ''}>↻ Nochmals senden</button>
-      <button class="btn sec" data-act="kopieren">⧉ Als Text kopieren</button>
+      <button class="btn pri" data-act="absenden" ${abgelaufen() ? 'disabled' : ''}>Nochmals senden</button>
+      <button class="btn sec" data-act="kopieren">Als Text kopieren</button>
     </div></footer>
   </div>`;
 }
