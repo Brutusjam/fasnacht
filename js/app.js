@@ -512,8 +512,22 @@ async function init() {
   window.addEventListener('hashchange', () => { innerhalbNavigiert = true; render(); });
 
   render();
-  gemeldet = await gemeldetLaden(D.config.sheetUrl);
-  if (gemeldet.length && route().name === 'start') render();
+  const vomSheet = await gemeldetLaden(D.config.sheetUrl);
+  if (!vomSheet) return;      // Sheet nicht erreichbar: lokalen Stand behalten
+  gemeldet = vomSheet;
+  // Das Sheet ist massgebend: Wurde eine Bestellung dort gelöscht, gilt sie
+  // auch auf diesem Handy als nicht gesendet. Die Auswahl bleibt erhalten.
+  let geaendert = false;
+  for (const pil of D.piloten) {
+    const stand = laden(pil.id);
+    if (stand.gesendetAm && !gemeldet.includes(pil.id)) {
+      stand.gesendetAm = null;
+      stand.geaendert = false;
+      speichern(pil.id, stand);
+      geaendert = true;
+    }
+  }
+  if (geaendert || gemeldet.length) render();
 }
 
 init();

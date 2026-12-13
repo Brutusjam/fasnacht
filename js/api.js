@@ -32,13 +32,14 @@ export async function bestellungSenden(url, bestellung) {
 }
 
 // Liefert die IDs der Piloten, die schon gemeldet haben. Fehler werden still ignoriert.
+// Liefert die gemeldeten Pilot-IDs – oder null, wenn das Sheet nicht erreichbar ist.
 export async function gemeldetLaden(url) {
-  if (!url) return [];
+  if (!url) return null;
   try {
     const antwort = await mitTimeout(10000, signal => fetch(url + (url.includes('?') ? '&' : '?') + 'aktion=status', { signal }));
     const daten = await antwort.json();
-    return Array.isArray(daten.gemeldet) ? daten.gemeldet : [];
+    return daten.ok && Array.isArray(daten.gemeldet) ? daten.gemeldet : null;
   } catch {
-    return [];
+    return null;
   }
 }
