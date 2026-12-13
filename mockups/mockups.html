@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockups – Fliegerstaffel-Bestellung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --oliv:#4B5320; --oliv-dk:#363C17; --khaki:#E8DCB8; --khaki-dk:#D6C79C;
+    --leder:#6B4226; --messing:#B08D3C; --blau:#1F3A68; --rot:#B22222; --tinte:#2A2418;
+    --f-titel:"Black Ops One", Impact, sans-serif;
+    --f-stempel:"Special Elite", "Courier New", monospace;
+    --f-text:"Courier Prime", "Courier New", monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#22251a;color:#e9e2cc;font-family:var(--f-text);
+    background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:6px 6px}
+  .intro{max-width:1100px;margin:32px auto 8px;padding:0 20px}
+  .intro h1{font-family:var(--f-titel);font-weight:400;letter-spacing:.04em;margin:0 0 6px;color:var(--khaki)}
+  .intro p{margin:4px 0;color:#c9c1a6;line-height:1.5}
+  .board{display:flex;flex-wrap:wrap;gap:40px 32px;justify-content:center;padding:28px 20px 60px}
+  figure{margin:0;width:375px}
+  figcaption{margin-top:14px;font-size:14px;line-height:1.45;color:#d4ccb0}
+  figcaption b{font-family:var(--f-stempel);color:var(--khaki);font-weight:400;font-size:16px;display:block;margin-bottom:2px}
+
+  /* Telefon */
+  .phone{width:375px;height:780px;border-radius:44px;border:11px solid #111;background:#111;position:relative;
+    box-shadow:0 20px 50px rgba(0,0,0,.55);overflow:hidden}
+  .screen{position:absolute;inset:0;border-radius:33px;overflow:hidden;display:flex;flex-direction:column;color:var(--tinte);
+    background-color:var(--khaki);
+    background-image:
+      radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.35),transparent 60%),
+      radial-gradient(ellipse at 90% 90%,rgba(107,66,38,.18),transparent 55%),
+      repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px)}
+  .status{height:30px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:600 12px system-ui;color:#e9e2cc;background:var(--oliv-dk)}
+
+  /* Kopfzeile mit Nieten */
+  .head{flex:none;background:linear-gradient(var(--oliv),var(--oliv-dk));color:var(--khaki);padding:12px 16px 18px;position:relative;
+    box-shadow:0 3px 0 var(--messing),0 6px 10px rgba(0,0,0,.25)}
+  .head::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:6px;
+    background:radial-gradient(circle at 3px 3px,#c9b27a 0 2px,#5b4a1d 2.2px 2.6px,transparent 2.8px) 0 0/22px 6px repeat-x}
+  .head .row{display:flex;align-items:center;gap:12px}
+  .head h1{font-family:var(--f-titel);font-weight:400;font-size:22px;letter-spacing:.05em;margin:0;line-height:1.05}
+  .head small{font-family:var(--f-stempel);font-size:13px;opacity:.85;letter-spacing:.06em}
+  .back{width:44px;height:44px;border-radius:50%;border:2px solid var(--messing);display:grid;place-items:center;font-size:22px;color:var(--khaki);flex:none}
+  .roundel{width:44px;height:44px;border-radius:50%;flex:none;
+    background:radial-gradient(circle,var(--rot) 0 28%,#f3eedf 29% 52%,var(--blau) 53% 86%,#d8b640 87% 100%);
+    box-shadow:0 0 0 2px var(--oliv-dk),0 2px 4px rgba(0,0,0,.4)}
+  .roundel.big{width:120px;height:120px}
+
+  /* Fortschritt */
+  .progress{display:flex;gap:4px;margin-top:10px}
+  .progress i{flex:1;height:7px;border-radius:2px;background:rgba(232,220,184,.25)}
+  .progress i.done{background:var(--messing)} .progress i.now{background:var(--khaki)}
+
+  .content{flex:1;overflow:hidden;padding:16px 18px}
+  .label{font-family:var(--f-stempel);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--leder)}
+  .doc{background:#f1e8cc;border:1px solid #b9a777;padding:14px 14px 12px;position:relative;box-shadow:2px 3px 0 rgba(0,0,0,.12)}
+  .doc p{margin:6px 0 0;font-size:15px;line-height:1.45}
+  .stamp{font-family:var(--f-stempel);color:var(--rot);border:2.5px solid var(--rot);border-radius:4px;padding:2px 8px;
+    text-transform:uppercase;letter-spacing:.12em;display:inline-block;transform:rotate(-7deg);opacity:.88;font-size:13px;
+    mask-image:repeating-linear-gradient(80deg,#000 0 6px,rgba(0,0,0,.75) 6px 8px)}
+
+  /* Namensschilder */
+  .pilots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .plate{height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;
+    font-family:var(--f-titel);font-size:20px;letter-spacing:.06em;color:#3a2c0c;
+    background:linear-gradient(160deg,#e3c97f,#b08d3c 55%,#8d6e27);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #6d551c,0 5px 8px rgba(0,0,0,.25)}
+  .plate::before,.plate::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#f4e3b0,#6d551c)}
+  .plate::before{left:10px}.plate::after{right:10px}
+  .plate.sel{outline:3px solid var(--oliv);outline-offset:2px}
+  .linkbtn{height:46px;border:2px dashed #8f7d52;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font:700 14px var(--f-text);color:var(--blau)}
+  .minilink{font:700 13px var(--f-text);color:var(--blau);text-decoration:underline;text-underline-offset:3px}
+  .dim{position:absolute;inset:0;background:rgba(20,22,10,.55)}
+  .panel{position:absolute;left:0;right:0;bottom:0;background:var(--khaki);border-radius:20px 20px 0 0;padding:10px 18px 26px;
+    box-shadow:0 -6px 20px rgba(0,0,0,.35);border-top:3px solid var(--messing)}
+  .panel h3{font-family:var(--f-titel);font-weight:400;font-size:20px;margin:6px 0 0;color:var(--oliv-dk);letter-spacing:.04em}
+  .grip{width:44px;height:5px;border-radius:3px;background:#a8956a;margin:0 auto 6px}
+  .dist{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px dashed #a8956a}
+  .dist .sz{width:46px;flex:none;height:30px;border-radius:6px;background:#f1e8cc;border:2px solid #8f7d52;display:grid;place-items:center;font:700 14px var(--f-text)}
+  .dist.me .sz{background:var(--oliv);color:var(--khaki);border-color:var(--messing)}
+  .dist.empty{color:#9b8b68}.dist.empty .sz{opacity:.5}
+  .names{display:flex;flex-wrap:wrap;gap:5px;padding-top:4px;font-size:14px}
+  .names i{font-style:normal;background:#f1e8cc;border:1px solid #b9a777;border-radius:12px;padding:1px 9px}
+  .names i.first{background:#e3c97f;border-color:#8d6e27;font-weight:700}
+  .names i.you{background:var(--oliv);color:var(--khaki);border-color:var(--oliv-dk);font-weight:700}
+  .legend{font-size:12px;line-height:1.4;color:#5a4d33;margin:10px 0 0}
+  .tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  .tbl th{font:400 12px var(--f-stempel);letter-spacing:.08em;text-transform:uppercase;color:var(--leder);text-align:left;padding:6px 4px;border-bottom:2px solid var(--tinte)}
+  .tbl td{padding:8px 4px;border-bottom:1px dashed #a8956a;font-weight:700}
+  .tbl td:first-child{font-weight:400}
+  .tbl td.na{color:#9b8b68;font-weight:400}
+  .tbl tr.first td{background:rgba(227,201,127,.55)}
+  .tbl tr.you td{background:rgba(75,83,32,.15)} .tbl tr.you td:first-child{font-weight:700}
+  .stamp.mini{position:absolute;right:-4px;top:-9px;font-size:10px;padding:0 5px;border-width:2px;background:#f1e8cc;letter-spacing:.08em}
+  .spinner{width:64px;height:64px;border-radius:50%;margin:0 auto;border:6px solid rgba(75,83,32,.25);border-top-color:var(--oliv)}
+  .alert{background:#f6e3d6;border:2px solid var(--rot);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45}
+  .alert b{font-family:var(--f-titel);font-weight:400;color:var(--rot);font-size:18px;letter-spacing:.04em;display:block}
+  /* Sheet-Vorschau */
+  .sheet{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.55);font:12px system-ui,sans-serif;color:#202124}
+  .sheet .bar1{background:#f1f3f4;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:13px}
+  .sheet .bar1 i{width:16px;height:20px;background:#0f9d58;border-radius:2px;display:inline-block}
+  .sheet table{border-collapse:collapse;width:100%}
+  .sheet th,.sheet td{border:1px solid #e0e0e0;padding:5px 6px;text-align:left}
+  .sheet th{background:#f8f9fa;font-weight:600;color:#5f6368}
+  .sheet td.n{text-align:right}
+  .sheet tr.t td{font-weight:700;background:#e6f4ea}
+  .sheet .tabs{display:flex;gap:2px;background:#f1f3f4;padding:4px 6px 0}
+  .sheet .tabs span{padding:5px 10px;font-size:12px;color:#5f6368}
+  .sheet .tabs span.on{background:#fff;color:#188038;font-weight:600;border-bottom:2px solid #188038}
+
+  /* Foto */
+  .photo{height:210px;background:#d3bf92;position:relative;display:grid;place-items:center;border:8px solid #f6efdb;
+    box-shadow:0 4px 10px rgba(0,0,0,.25);transform:rotate(-1.2deg);margin:4px 6px 0}
+  .photo svg{width:72%;height:auto;filter:sepia(.3)}
+  .corner{position:absolute;width:22px;height:22px;background:var(--tinte);opacity:.8}
+  .c1{top:-10px;left:-10px;clip-path:polygon(0 0,100% 0,0 100%)}
+  .c2{top:-10px;right:-10px;clip-path:polygon(0 0,100% 0,100% 100%)}
+  .c3{bottom:-10px;left:-10px;clip-path:polygon(0 0,0 100%,100% 100%)}
+  .c4{bottom:-10px;right:-10px;clip-path:polygon(100% 0,0 100%,100% 100%)}
+  .photo .tag{position:absolute;right:10px;bottom:8px;font-family:var(--f-stempel);font-size:11px;color:#5d4a2a;letter-spacing:.1em}
+
+  .item-title{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px}
+  .item-title h2{font-family:var(--f-titel);font-weight:400;font-size:26px;margin:0;color:var(--oliv-dk)}
+  .price{font-family:var(--f-titel);font-size:20px;color:var(--leder)}
+  .hint{font-size:13px;color:#5a4d33;margin:2px 0 0}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{flex:1;min-width:44px;height:48px;padding:0 4px;border-radius:8px;border:2px solid #8f7d52;background:#f1e8cc;
+    display:grid;place-items:center;font:700 16px var(--f-text);position:relative}
+  .chip.sel{background:var(--oliv);color:var(--khaki);border-color:var(--messing);box-shadow:inset 0 0 0 2px var(--oliv-dk)}
+  .chip .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;
+    font:400 9.5px var(--f-stempel);letter-spacing:.1em;background:var(--rot);color:#fff;padding:1px 5px;border-radius:2px}
+
+  .choice{display:flex;align-items:center;gap:14px;height:66px;border-radius:10px;border:2px solid #8f7d52;background:#f1e8cc;
+    padding:0 16px;font:700 17px var(--f-text);margin-top:12px}
+  .choice .box{width:30px;height:30px;border-radius:6px;border:2px solid var(--oliv);display:grid;place-items:center;font-size:20px;flex:none}
+  .choice.sel{background:var(--oliv);color:var(--khaki);border-color:var(--messing)}
+  .choice.sel .box{background:var(--khaki);color:var(--oliv);border-color:var(--khaki)}
+
+  /* Aktionsleiste unten */
+  .bar{flex:none;padding:12px 16px 26px;background:linear-gradient(rgba(214,199,156,.0),var(--khaki-dk) 30%);border-top:2px dashed #a8956a}
+  .sum{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px;color:#5a4d33}
+  .sum b{color:var(--tinte)}
+  .btns{display:flex;gap:10px}
+  .btn{height:54px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;
+    font:400 17px var(--f-titel);letter-spacing:.05em;flex:1;text-transform:uppercase}
+  .btn.pri{background:linear-gradient(var(--oliv),var(--oliv-dk));color:var(--khaki);box-shadow:0 3px 0 #22260d,inset 0 1px 0 rgba(255,255,255,.15);border:2px solid var(--messing)}
+  .btn.sec{background:transparent;border:2px solid var(--leder);color:var(--leder);font-size:15px}
+  .btn.wa{background:#2f6b3a;color:#fff;border:2px solid #1f4a27;box-shadow:0 3px 0 #173a1e}
+  .btn.full{width:100%;flex:none}
+  .stack{display:flex;flex-direction:column;gap:10px}
+
+  /* Flugbuch */
+  .log{margin-top:10px;border-top:2px solid var(--tinte)}
+  .line{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed #a8956a;font-size:15px}
+  .line .sz{font-weight:700;min-width:42px;text-align:right}
+  .line .pr{min-width:60px;text-align:right}
+  .line .edit{grid-column:1/-1;margin-top:-4px;font-size:12px;color:var(--blau);text-decoration:underline}
+  .line.off{color:#8b7c5c}.line.off .nm,.line.off .pr{text-decoration:line-through}
+  .dev{font-family:var(--f-stempel);font-size:11px;color:var(--rot);display:block;letter-spacing:.04em}
+  .total{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 2px;border-top:3px double var(--tinte);margin-top:2px}
+  .total span{font-family:var(--f-titel);font-size:16px;letter-spacing:.06em}
+  .total b{font-family:var(--f-titel);font-weight:400;font-size:26px;color:var(--oliv-dk)}
+  textarea{width:100%;height:58px;margin-top:6px;border:1.5px solid #8f7d52;background:#f6efdb;border-radius:6px;font:14px var(--f-text);padding:8px;resize:none;color:#7b6d50}
+
+  .telex{background:#f8f3e3;border:1px solid #b9a777;padding:12px 14px;font:14px/1.5 var(--f-text);white-space:pre-wrap;
+    background-image:repeating-linear-gradient(0deg,transparent 0 20px,rgba(31,58,104,.08) 20px 21px);box-shadow:2px 3px 0 rgba(0,0,0,.12);margin-top:8px}
+
+  .center{text-align:center}
+  .roger h2{font-family:var(--f-titel);font-weight:400;font-size:40px;margin:18px 0 0;color:var(--oliv-dk);letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Fliegerstaffel-Bestellung · Mockups</h1>
+  <p>Statische Entwürfe (Mobile, 375 px) – noch keine Funktion. Artikelbilder sind Platzhalter, bis die echten Fotos da sind.</p>
+  <p>Beispiel-Durchlauf mit <b>Geni</b>: Jacke von XL auf L geändert, Schuhe abgewählt, Hosen in L gewählt.</p>
+</div>
+
+<div class="board">
+
+<!-- 1 START -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="head"><div class="row">
+      <div class="roundel"></div>
+      <div><small>FLIEGERSTAFFEL · FASNACHT 2027</small><h1>EINSATZBEFEHL</h1></div>
+    </div></div>
+    <div class="content">
+      <div class="doc">
+        <span class="stamp" style="position:absolute;right:10px;top:-12px;background:#f1e8cc">Streng geheim</span>
+        <div class="label">Befehl Nr. 1</div>
+        <p><b>Pilot, melde dich zum Dienst!</b><br>Wähle deinen Namen. Wir haben deine Grössen aus der ersten Bestellung vorbereitet – du musst nur noch bestätigen.</p>
+      </div>
+      <div class="label" style="margin-top:18px">Wer bist du?</div>
+      <div class="pilots">
+        <div class="plate">TILT<span class="stamp mini">Gemeldet</span></div><div class="plate sel">GENI</div>
+        <div class="plate">ZIPF</div><div class="plate">ROMAN</div>
+        <div class="plate">MÄRGI<span class="stamp mini">Gemeldet</span></div><div class="plate">TSCHIBR</div>
+        <div class="plate">PEACH</div><div class="plate">IVI</div>
+      </div>
+      <div class="linkbtn" style="margin-top:14px">📋 Grössentabelle der Staffel ▸</div>
+    </div>
+    <div class="bar"><div class="sum"><span>Bestellschluss</span><b>Mi, 16.12.2026 · 23:59</b></div>
+      <div class="btns"><div class="btn pri">Abflug ▸</div></div></div>
+  </div></div>
+  <figcaption><b>1 · Pilot wählen</b>Namen als Messing-Namensschilder, grosse Tippflächen. Der Stempel «Gemeldet» kommt aus dem Google Sheet: Wer schon bestellt hat, sieht man sofort (optional, F-12). Erneut bestellen überschreibt die alte Bestellung. Darunter der Link zur Grössentabelle (Screen 1b).</figcaption>
+</figure>
+
+<!-- 1b STAFFEL-ÜBERSICHT -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="head">
+      <div class="row"><div class="back">‹</div>
+        <div><small>FLIEGERSTAFFEL · ALLE PILOTEN</small><h1>GRÖSSENTABELLE</h1></div></div>
+    </div>
+    <div class="content" style="padding-top:12px">
+      <div class="doc" style="padding:10px 12px">
+        <div class="label">So haben wir entschieden</div>
+        <p style="font-size:13.5px;margin-top:4px">Tilt hat zuerst bestellt und alles anprobiert. Daraus haben wir für jeden eine Grösse abgeleitet. <i>(Text schreibst du – z. B. «Hemden fallen 2–3 Nummern kleiner aus»)</i></p>
+      </div>
+      <table class="tbl">
+        <tr><th>Pilot</th><th>Hemd</th><th>Jacke</th><th>Schuhe</th><th>Hosen</th></tr>
+        <tr class="first"><td>Tilt ★</td><td>4XL</td><td>M</td><td>41</td><td>XL</td></tr>
+        <tr class="you"><td>Geni</td><td>4XL</td><td>XL</td><td class="na">–</td><td class="na">–</td></tr>
+        <tr><td>Zipf</td><td>3XL</td><td>M</td><td class="na">–</td><td class="na">–</td></tr>
+        <tr><td>Roman</td><td>4XL</td><td>XL</td><td class="na">–</td><td class="na">–</td></tr>
+        <tr><td>Märgi</td><td>2XL</td><td>M</td><td class="na">–</td><td class="na">–</td></tr>
+        <tr><td>Tschibr</td><td>XL</td><td>M</td><td class="na">–</td><td class="na">–</td></tr>
+        <tr><td>Peach</td><td>4XL</td><td>XL</td><td class="na">–</td><td class="na">–</td></tr>
+        <tr><td>Ivi</td><td>3XL</td><td>L</td><td class="na">–</td><td class="na">–</td></tr>
+      </table>
+      <p class="legend"><b>★ Erstbestellung</b> (anprobiert) · übrige = Empfehlung · – = selbst wählen · Hosenträger, Kappe, Abzeichen: Einheitsgrösse</p>
+    </div>
+  </div></div>
+  <figcaption><b>1b · Grössentabelle der Staffel</b>Alle Piloten auf einen Blick, mit kurzer Begründung oben. Erreichbar von der Startseite und aus jedem Artikel-Schritt. Inhalt = die Vorschlagsliste aus dem Excel (Erstbestellung von Tilt + abgeleitete Empfehlungen), nicht die später gewählten Grössen.</figcaption>
+</figure>
+
+<!-- 2 ARTIKEL MIT GRÖSSE -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="head">
+      <div class="row"><div class="back">‹</div>
+        <div><small>PILOT GENI · EINSATZ 2 / 7</small><h1>AUSRÜSTUNG</h1></div></div>
+      <div class="progress"><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="content">
+      <div class="photo">
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+        <svg viewBox="0 0 200 160" aria-hidden="true">
+          <path d="M60 28 L85 18 Q100 30 115 18 L140 28 L176 60 L186 128 L161 134 L151 82 L151 146 L49 146 L49 82 L39 134 L14 128 L24 60 Z" fill="#6B4226"/>
+          <path d="M85 18 Q100 46 115 18 L128 38 Q100 62 72 38 Z" fill="#efe3c2"/>
+          <rect x="49" y="136" width="102" height="10" fill="#4e2f1a"/>
+          <line x1="100" y1="46" x2="100" y2="146" stroke="#c9a75a" stroke-width="2.5"/>
+          <rect x="62" y="88" width="24" height="16" rx="2" fill="#5a3720"/><rect x="114" y="88" width="24" height="16" rx="2" fill="#5a3720"/>
+        </svg>
+        <span class="tag">FOTO FOLGT</span>
+      </div>
+      <div class="item-title"><h2>Fliegerjacke</h2><span class="price">CHF 55.00</span></div>
+      <p class="hint">Grösse <b>XL</b> haben wir anhand der Erstbestellung für dich ausgesucht. Passt sie nicht? Tipp einfach eine andere an.</p>
+      <div class="label" style="margin-top:12px">Grösse wählen</div>
+      <div class="chips">
+        <div class="chip">M</div><div class="chip">L</div>
+        <div class="chip sel">XL<span class="badge">EMPFOHLEN</span></div>
+        <div class="chip">2XL</div><div class="chip">3XL</div><div class="chip">4XL</div>
+      </div>
+      <div class="minilink" style="margin-top:12px;text-align:center">👥 Wie trägt's die Staffel?</div>
+    </div>
+    <div class="bar"><div class="sum"><span>Bisher im Gepäck</span><b>CHF 18.00</b></div>
+      <div class="btns"><div class="btn sec">Brauch ich nicht</div><div class="btn pri">Passt ▸</div></div></div>
+  </div></div>
+  <figcaption><b>2 · Artikel mit Grösse</b>Bild, Preis, Empfehlung ist vorausgewählt und rot gestempelt. Andere Grösse = ein Tipp. «Wie trägt's die Staffel?» öffnet die Verteilung für genau diesen Artikel (Screen 2b).</figcaption>
+</figure>
+
+<!-- 2b STAFFEL-VERTEILUNG PRO ARTIKEL -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="head">
+      <div class="row"><div class="back">‹</div>
+        <div><small>PILOT GENI · EINSATZ 2 / 7</small><h1>AUSRÜSTUNG</h1></div></div>
+      <div class="progress"><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="content"><div class="photo"></div></div>
+    <div class="dim"></div>
+    <div class="panel">
+      <div class="grip"></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <h3>JACKE · STAFFEL</h3><span class="minilink">✕ Schliessen</span></div>
+      <p class="hint" style="margin:2px 0 12px">So sind die Grössen in der Staffel verteilt.</p>
+      <div class="dist"><span class="sz">M</span><span class="names"><i class="first">Tilt ★</i><i>Zipf</i><i>Märgi</i><i>Tschibr</i></span></div>
+      <div class="dist"><span class="sz">L</span><span class="names"><i>Ivi</i></span></div>
+      <div class="dist me"><span class="sz">XL</span><span class="names"><i class="you">Geni (du)</i><i>Roman</i><i>Peach</i></span></div>
+      <div class="dist empty"><span class="sz">2XL</span><span class="names">–</span></div>
+      <div class="dist empty"><span class="sz">3XL</span><span class="names">–</span></div>
+      <div class="dist empty"><span class="sz">4XL</span><span class="names">–</span></div>
+      <p class="legend"><b>★ Erstbestellung</b> – von Tilt bestellt und anprobiert. Alle anderen Grössen sind Empfehlungen, die wir daraus abgeleitet haben.</p>
+      <div class="linkbtn" style="margin-top:10px">📋 Ganze Grössentabelle ▸</div>
+    </div>
+  </div></div>
+  <figcaption><b>2b · Verteilung pro Artikel</b>Panel von unten über dem Artikel-Schritt, genau dort, wo man entscheidet. Gruppiert nach Grösse: man sieht sofort, wer ähnlich gebaut ist und wo man selbst steht. Gibt's bei allen Artikeln mit Grösse.</figcaption>
+</figure>
+
+<!-- 3 ARTIKEL OHNE GRÖSSE -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="head">
+      <div class="row"><div class="back">‹</div>
+        <div><small>PILOT GENI · EINSATZ 4 / 7</small><h1>AUSRÜSTUNG</h1></div></div>
+      <div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="content">
+      <div class="photo">
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+        <svg viewBox="0 0 200 160" aria-hidden="true">
+          <path d="M50 104 Q50 26 100 26 Q150 26 150 104 L141 132 Q129 144 119 126 L119 104 L81 104 L81 126 Q71 144 59 132 Z" fill="#6B4226"/>
+          <path d="M100 26 L100 104" stroke="#4e2f1a" stroke-width="2"/>
+          <rect x="44" y="64" width="112" height="10" rx="4" fill="#3b2a1a"/>
+          <circle cx="80" cy="69" r="17" fill="#9fb3b8" stroke="#B08D3C" stroke-width="5"/>
+          <circle cx="120" cy="69" r="17" fill="#9fb3b8" stroke="#B08D3C" stroke-width="5"/>
+          <ellipse cx="75" cy="63" rx="5" ry="3" fill="#e8f0f2" opacity=".8"/><ellipse cx="115" cy="63" rx="5" ry="3" fill="#e8f0f2" opacity=".8"/>
+        </svg>
+        <span class="tag">FOTO FOLGT</span>
+      </div>
+      <div class="item-title"><h2>Fliegerkappe</h2><span class="price">CHF 15.00</span></div>
+      <p class="hint">Einheitsgrösse – kein Grössenentscheid nötig.</p>
+      <div class="choice sel"><span class="box">✓</span>Ja, brauch ich</div>
+      <div class="choice"><span class="box"></span>Brauch ich nicht</div>
+    </div>
+    <div class="bar"><div class="sum"><span>Bisher im Gepäck</span><b>CHF 79.50</b></div>
+      <div class="btns"><div class="btn pri">Weiter ▸</div></div></div>
+  </div></div>
+  <figcaption><b>3 · Artikel ohne Grösse</b>Hosenträger, Kappe und RAF-Abzeichen: nur Ja / Nein. Gleich aufgebaut, damit niemand umdenken muss.</figcaption>
+</figure>
+
+<!-- 4 FLUGBUCH -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="head">
+      <div class="row"><div class="back">‹</div>
+        <div><small>PILOT GENI · KONTROLLE</small><h1>FLUGBUCH</h1></div></div>
+      <div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div>
+    </div>
+    <div class="content" style="padding-top:12px">
+      <div class="label">Deine Bestellung</div>
+      <div class="log">
+        <div class="line"><span class="nm">Hemd</span><span class="sz">4XL</span><span class="pr">18.00</span></div>
+        <div class="line"><span class="nm">Jacke<span class="dev">✎ Empfohlen war XL</span></span><span class="sz">L</span><span class="pr">55.00</span></div>
+        <div class="line"><span class="nm">Hosenträger</span><span class="sz">✓</span><span class="pr">6.50</span></div>
+        <div class="line"><span class="nm">Kappe</span><span class="sz">✓</span><span class="pr">15.00</span></div>
+        <div class="line"><span class="nm">RAF Abzeichen</span><span class="sz">✓</span><span class="pr">2.00</span></div>
+        <div class="line off"><span class="nm">Schuhe</span><span class="sz" style="font-weight:400;font-size:12px">brauch ich nicht</span><span class="pr">46.00</span></div>
+        <div class="line"><span class="nm">Hosen</span><span class="sz">L</span><span class="pr">63.00</span></div>
+      </div>
+      <div class="total"><span>TOTAL CHF</span><b>159.50</b></div>
+      <div class="label" style="margin-top:10px">Funknotiz an Staffelchef (optional)</div>
+      <textarea>z. B. «Hose lieber eine Nummer grösser, falls knapp»</textarea>
+    </div>
+    <div class="bar"><div class="stack">
+      <div class="btn pri full">📻 Funkspruch absetzen</div>
+    </div></div>
+  </div></div>
+  <figcaption><b>4 · Flugbuch (Zusammenfassung)</b>Alles auf einen Blick. Abweichungen von der Empfehlung rot markiert, Abgewähltes durchgestrichen. Tippen auf eine Zeile springt zurück zum Artikel. «Funkspruch absetzen» sendet direkt ins Google Sheet.</figcaption>
+</figure>
+
+<!-- 5 FUNKSPRUCH -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="head">
+      <div class="row"><div class="back">‹</div>
+        <div><small>PILOT GENI · ÜBERMITTLUNG</small><h1>FUNKSPRUCH</h1></div></div>
+    </div>
+    <div class="content">
+      <div class="center" style="margin-top:14px">
+        <div class="spinner"></div>
+        <p class="label" style="margin:12px 0 0">Funkspruch wird gesendet …</p>
+      </div>
+      <p class="label" style="margin:22px 0 8px;text-align:center">— oder, ohne Empfang: —</p>
+      <div class="alert"><b>FUNKVERBINDUNG GESTÖRT</b>Deine Bestellung konnte nicht gesendet werden. Keine Sorge: Sie ist auf deinem Handy gespeichert.</div>
+<div class="telex" style="font-size:12.5px;line-height:1.4">Pilot GENI · Hemd 4XL · Jacke L
+Hosenträger · Kappe · Abzeichen
+Hosen L · TOTAL CHF 159.50</div>
+    </div>
+    <div class="bar"><div class="stack">
+      <div class="btn pri full">↻ Nochmals senden</div>
+      <div class="btn sec full">⧉ Als Text kopieren</div>
+    </div></div>
+  </div></div>
+  <figcaption><b>5 · Senden ans Google Sheet</b>«Funkspruch absetzen» im Flugbuch schickt die Bestellung direkt ins Sheet – kurzer Lade-Zustand oben. Nur wenn es klemmt (kein Netz), erscheint der Fehlerfall mit «Nochmals senden» und der Notlösung «Als Text kopieren».</figcaption>
+</figure>
+
+<!-- 6 ROGER -->
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="head"><div class="row">
+      <div class="roundel"></div>
+      <div><small>FLIEGERSTAFFEL · FASNACHT 2027</small><h1>MELDUNG ERHALTEN</h1></div>
+    </div></div>
+    <div class="content center roger">
+      <div style="margin-top:34px;display:flex;justify-content:center;position:relative">
+        <div class="roundel big"></div>
+        <span class="stamp" style="position:absolute;bottom:-14px;font-size:22px;background:rgba(241,232,204,.85)">Genehmigt</span>
+      </div>
+      <h2>ROGER, GENI!</h2>
+      <p style="font-size:16px;line-height:1.5;margin:8px 14px 0">Deine Bestellung ist im Staffelbuch eingetragen. Der Staffelchef bestellt nach dem 16.12. für alle gemeinsam.</p>
+      <div class="doc" style="margin-top:22px;text-align:left">
+        <div class="label">Dein Anteil</div>
+        <p style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px">
+          <span>6 Artikel</span><b style="font-family:var(--f-titel);font-weight:400;font-size:24px;color:var(--oliv-dk)">CHF 159.50</b></p>
+      </div>
+    </div>
+    <div class="bar"><div class="btns"><div class="btn sec">Ändern</div><div class="btn sec">Neu beginnen</div></div></div>
+  </div></div>
+  <figcaption><b>6 · Bestätigung</b>Klarer Abschluss. Die Bestellung bleibt auf dem Handy gespeichert – «Ändern» öffnet das Flugbuch wieder; neu senden überschreibt die Zeile im Sheet (bis zum Bestellschluss).</figcaption>
+</figure>
+
+<!-- 7 GOOGLE SHEET -->
+<figure style="width:520px">
+  <div class="sheet">
+    <div class="bar1"><i></i><b>Fasnacht 2027 – Bestellungen</b></div>
+    <table>
+      <tr><th>Artikel</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th><th>4XL</th><th>Stk.</th><th>CHF</th></tr>
+      <tr><td>Hemd</td><td></td><td></td><td>1</td><td>1</td><td>2</td><td>4</td><td class="n">8</td><td class="n">144.00</td></tr>
+      <tr><td>Jacke</td><td>3</td><td>2</td><td>3</td><td></td><td></td><td></td><td class="n">8</td><td class="n">440.00</td></tr>
+      <tr><td>Hosen</td><td></td><td>2</td><td>3</td><td>1</td><td></td><td></td><td class="n">6</td><td class="n">378.00</td></tr>
+      <tr><td>Hosenträger</td><td colspan="6" style="color:#80868b">ohne Grösse</td><td class="n">8</td><td class="n">52.00</td></tr>
+      <tr><td>Kappe</td><td colspan="6" style="color:#80868b">ohne Grösse</td><td class="n">7</td><td class="n">105.00</td></tr>
+      <tr><td>RAF Abzeichen</td><td colspan="6" style="color:#80868b">ohne Grösse</td><td class="n">8</td><td class="n">16.00</td></tr>
+      <tr><td>Schuhe</td><td colspan="6">39 ×1 · 41 ×2 · 43 ×1 · 44 ×1</td><td class="n">5</td><td class="n">230.00</td></tr>
+      <tr class="t"><td>Total</td><td colspan="6"></td><td class="n">50</td><td class="n">1 365.00</td></tr>
+    </table>
+    <div class="tabs"><span>Bestellungen</span><span>Protokoll</span><span class="on">Gesamtbestellung</span></div>
+  </div>
+  <figcaption><b>7 · Dein Google Sheet</b>Blatt «Gesamtbestellung» rechnet automatisch: Stück pro Artikel und Grösse über alle Piloten – direkt die Vorlage für die Sammelbestellung. «Bestellungen» hat eine Zeile pro Pilot, «Protokoll» jede einzelne Übermittlung. (Zahlen hier frei erfunden.)</figcaption>
+</figure>
+
+</div>
+</body>
+</html>

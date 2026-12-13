@@ -1,0 +1,51 @@
+[
+  {
+    "id": "hemd",
+    "name": "Hemd",
+    "preis": 18.00,
+    "bild": "img/artikel/hemd.svg",
+    "groessen": ["M", "L", "XL", "2XL", "3XL", "4XL"]
+  },
+  {
+    "id": "jacke",
+    "name": "Jacke",
+    "preis": 55.00,
+    "bild": "img/artikel/jacke.svg",
+    "groessen": ["M", "L", "XL", "2XL", "3XL", "4XL"]
+  },
+  {
+    "id": "hosentraeger",
+    "name": "Hosenträger",
+    "preis": 6.50,
+    "bild": "img/artikel/hosentraeger.svg",
+    "groessen": null
+  },
+  {
+    "id": "kappe",
+    "name": "Kappe",
+    "preis": 15.00,
+    "bild": "img/artikel/kappe.svg",
+    "groessen": null
+  },
+  {
+    "id": "abzeichen",
+    "name": "RAF Abzeichen",
+    "preis": 2.00,
+    "bild": "img/artikel/abzeichen.svg",
+    "groessen": null
+  },
+  {
+    "id": "schuhe",
+    "name": "Schuhe",
+    "preis": 46.00,
+    "bild": "img/artikel/schuhe.svg",
+    "groessen": ["38", "39", "40", "41", "42", "43", "44", "45", "46", "47"]
+  },
+  {
+    "id": "hosen",
+    "name": "Hosen",
+    "preis": 63.00,
+    "bild": "img/artikel/hosen.svg",
+    "groessen": ["M", "L", "XL", "2XL", "3XL", "4XL"]
+  }
+]
