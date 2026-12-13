@@ -15,9 +15,10 @@ Details zu Architektur und Entscheiden: [SDR.md](SDR.md) · Mockups: [../mockups
 | Hosenträger | 6.50 | Essentials | nein |
 | Kappe | 15.00 | Essentials | nein |
 | RAF Abzeichen | 2.00 | Essentials | nein |
-| Schuhe | 46.00 | Zusatz | ja (EU) |
-| Hosen | 63.00 | Zusatz | ja |
-| **Total komplett** | **205.50** | | |
+| Weisser Schal | 5.00 | Essentials | nein *(nachträglich ergänzt)* |
+| Schuhe | 46.00 | Optional | ja (EU) |
+| Hosen | 63.00 | Optional | ja |
+| **Total komplett** | **210.50** | | |
 
 Empfohlene Grössen (rot = Empfehlung, aus der 1. Bestellung abgeleitet):
 

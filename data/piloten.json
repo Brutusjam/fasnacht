@@ -1,18 +1,18 @@
 [
   { "id": "tilt", "name": "Tilt", "erstbestellung": true,
-    "empfehlung": { "hemd": "4XL", "jacke": "M", "hosentraeger": true, "kappe": true, "abzeichen": true, "schuhe": "41", "hosen": "XL" } },
+    "empfehlung": { "hemd": "4XL", "jacke": "M", "hosentraeger": true, "kappe": true, "abzeichen": true, "schal": true, "schuhe": "41", "hosen": "XL" } },
   { "id": "geni", "name": "Geni",
-    "empfehlung": { "hemd": "4XL", "jacke": "XL", "hosentraeger": true, "kappe": true, "abzeichen": true } },
+    "empfehlung": { "hemd": "4XL", "jacke": "XL", "hosentraeger": true, "kappe": true, "abzeichen": true, "schal": true } },
   { "id": "zipf", "name": "Zipf",
-    "empfehlung": { "hemd": "3XL", "jacke": "M", "hosentraeger": true, "kappe": true, "abzeichen": true } },
+    "empfehlung": { "hemd": "3XL", "jacke": "M", "hosentraeger": true, "kappe": true, "abzeichen": true, "schal": true } },
   { "id": "roman", "name": "Roman",
-    "empfehlung": { "hemd": "4XL", "jacke": "XL", "hosentraeger": true, "kappe": true, "abzeichen": true } },
+    "empfehlung": { "hemd": "4XL", "jacke": "XL", "hosentraeger": true, "kappe": true, "abzeichen": true, "schal": true } },
   { "id": "maergi", "name": "Märgi",
-    "empfehlung": { "hemd": "2XL", "jacke": "M", "hosentraeger": true, "kappe": true, "abzeichen": true } },
+    "empfehlung": { "hemd": "2XL", "jacke": "M", "hosentraeger": true, "kappe": true, "abzeichen": true, "schal": true } },
   { "id": "tschibr", "name": "Tschibr",
-    "empfehlung": { "hemd": "XL", "jacke": "M", "hosentraeger": true, "kappe": true, "abzeichen": true } },
+    "empfehlung": { "hemd": "XL", "jacke": "M", "hosentraeger": true, "kappe": true, "abzeichen": true, "schal": true } },
   { "id": "peach", "name": "Peach",
-    "empfehlung": { "hemd": "4XL", "jacke": "XL", "hosentraeger": true, "kappe": true, "abzeichen": true } },
+    "empfehlung": { "hemd": "4XL", "jacke": "XL", "hosentraeger": true, "kappe": true, "abzeichen": true, "schal": true } },
   { "id": "ivi", "name": "Ivi",
-    "empfehlung": { "hemd": "3XL", "jacke": "L", "hosentraeger": true, "kappe": true, "abzeichen": true } }
+    "empfehlung": { "hemd": "3XL", "jacke": "L", "hosentraeger": true, "kappe": true, "abzeichen": true, "schal": true } }
 ]

@@ -40,6 +40,14 @@
     "groessen": null
   },
   {
+    "id": "schal",
+    "gruppe": "essentials",
+    "name": "Weisser Schal",
+    "preis": 5.00,
+    "bild": "img/artikel/schal.svg",
+    "groessen": null
+  },
+  {
     "id": "schuhe",
     "gruppe": "optional",
     "name": "Schuhe",
