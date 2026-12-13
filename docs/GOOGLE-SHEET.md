@@ -37,6 +37,7 @@ Schick mir die URL – ich trage sie in `data/config.json` (`"sheetUrl"`) ein un
 3. Test-Zeilen danach in beiden Blättern löschen.
 
 ## Gut zu wissen
+- **Zellwerte in *Bestellungen*:** Grösse (z. B. `XL`) oder `Ja` = bestellt · `hat schon` = Grundausrüstung abgewählt · `selber` = optionaler Artikel, besorgt er selbst.
 - **Erneut senden** überschreibt die Zeile des Piloten in *Bestellungen*; *Protokoll* behält jede Übermittlung.
 - **Gesamtbestellung** zählt automatisch pro Artikel und Grösse – das ist deine Vorlage für die Sammelbestellung.
 - **Bestellschluss** prüft das Script selbst (aus `config.json`); danach lehnt es Bestellungen ab.

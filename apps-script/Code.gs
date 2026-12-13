@@ -46,7 +46,8 @@ function doPost(e) {
     let total = 0;
     for (const a of daten.artikel) {
       const pos = (b.positionen || []).find(x => x.artikel === a.id);
-      if (!pos || !pos.ja) { werte.push(''); continue; }
+      if (!pos) { werte.push(''); continue; }
+      if (!pos.ja) { werte.push(a.gruppe === 'optional' ? 'selber' : 'hat schon'); continue; }
       if (a.groessen) {
         if (a.groessen.indexOf(pos.groesse) === -1) return json({ ok: false, code: 'ungueltig', fehler: 'Ungültige Grösse bei ' + a.name + '.' });
         werte.push(pos.groesse);

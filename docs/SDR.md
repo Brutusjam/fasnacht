@@ -54,6 +54,9 @@ Die Clique geht an die Fasnacht als Piloten des 2. Weltkriegs. Kleider und Acces
 | F-16 | **Grössentabelle der Staffel** (`#/staffel`): die Vorschlagsliste aus dem Excel als Tabelle Pilot × Hemd/Jacke/Schuhe/Hosen. Erstbestellung (Tilt) mit ★ hervorgehoben, eigene Zeile markiert, oben ein kurzer Begründungstext («So haben wir entschieden», Text liefert der Organisator). Erreichbar von der Startseite und aus jedem Artikel-Schritt. |
 | F-17 | **Verteilung pro Artikel**: In jedem Artikel-Schritt mit Grösse öffnet «Wie trägt's die Staffel?» ein Panel, das die Vorschläge für diesen Artikel nach Grösse gruppiert zeigt (z. B. Jacke M: Tilt ★, Zipf, Märgi, Tschibr). |
 
+| F-18 | **Grundausrüstung vs. Optional** (`"gruppe"` in `artikel.json`). Grundausrüstung (Hemd, Jacke, Hosenträger, Kappe, RAF Abzeichen): Hinweis «bitte nehmen», Abwahl heisst «Hab ich schon». Optional (Schuhe, Hosen): Hinweis «über den Staffelchef mitbestellen oder selber schauen», Knöpfe «Schau ich selber» / «Mitbestellen». Flugbuch gruppiert nach beiden Gruppen. Im Sheet steht bei Abwahl «hat schon» bzw. «selber». |
+| F-19 | Keine Produktfotos: die gezeichneten Illustrationen sind die endgültigen Bilder. |
+
 Quelle für F-16/F-17 ist ausschliesslich `data/piloten.json` (Vorschlagsliste), nicht die übermittelten Bestellungen. Der Begründungstext steht in `data/config.json` (`"begruendung"`).
 
 ### Nicht-funktional

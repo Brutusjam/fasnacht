@@ -35,6 +35,11 @@ function offeneArtikel(stand) {
   return D.artikel.filter(a => !stand.auswahl[a.id]);
 }
 
+// Grundausrüstung (essentials) soll jeder nehmen; Optionales kann man mitbestellen oder selber besorgen.
+const istOptional = a => a.gruppe === 'optional';
+const GRUPPE = { essentials: 'Grundausrüstung', optional: 'Optional' };
+const neinText = a => istOptional(a) ? 'Schau ich selber' : 'Hab ich schon';
+
 function erstbesteller() {
   return D.piloten.filter(p => p.erstbestellung).map(p => p.name);
 }
@@ -87,7 +92,6 @@ function bild(a) {
   return `<div class="photo">
     <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
     ${a.bild ? `<img src="${esc(a.bild)}" alt="${esc(a.name)}" class="${platzhalter ? 'platzhalter' : ''}">` : ''}
-    ${platzhalter ? '<span class="tag">FOTO FOLGT</span>' : ''}
   </div>`;
 }
 
@@ -125,6 +129,7 @@ function screenStart() {
 function screenStaffel(r) {
   const spalten = D.artikel.filter(a => a.groessen);
   const ohne = D.artikel.filter(a => !a.groessen).map(a => a.name);
+  const optionale = D.artikel.filter(istOptional).map(a => a.name);
   const zeilen = D.piloten.map(p => {
     const cls = [p.erstbestellung ? 'first' : '', p.id === r.p ? 'you' : ''].join(' ').trim();
     const zellen = spalten.map(a => {
@@ -142,7 +147,7 @@ function screenStaffel(r) {
         <thead><tr><th>Pilot</th>${spalten.map(a => `<th>${esc(a.name)}</th>`).join('')}</tr></thead>
         <tbody>${zeilen}</tbody>
       </table>
-      <p class="legend">${erst.length ? `<b>★ Erstbestellung</b> (${esc(erst.join(', '))}) · ` : ''}übrige = Vorschlag · – = selbst wählen${ohne.length ? ` · Ohne Grösse: ${esc(ohne.join(', '))}` : ''}</p>
+      <p class="legend">${erst.length ? `<b>★ Erstbestellung</b> (${esc(erst.join(', '))}) · ` : ''}übrige = Vorschlag · – = selbst wählen${ohne.length ? ` · Ohne Grösse: ${esc(ohne.join(', '))}` : ''}${optionale.length ? ` · Optional: ${esc(optionale.join(', '))}` : ''}</p>
     </main>
   </div>`;
 }
@@ -168,33 +173,38 @@ function screenArtikel(r) {
   const wahl = auswahlImSchritt(r.p, a, stand);
   const zurueck = r.zurueck === 'fb' ? `#/p/${r.p}/flugbuch` : r.n > 1 ? `#/p/${r.p}/${r.n - 1}` : '#/';
 
+  const opt = istOptional(a);
+  const gruppenHinweis = opt
+    ? '<div class="gruppe opt"><b>Optional</b>Kannst du über den Staffelchef mitbestellen – oder selber schauen.</div>'
+    : '<div class="gruppe"><b>Grundausrüstung</b>Gehört zum Kostüm – bitte nehmen, ausser du hast es schon.</div>';
+
   let mitte, knoepfe;
   if (a.groessen) {
     let hint;
     if (pil.erstbestellung && typeof rec === 'string') hint = `Grösse <b>${esc(rec)}</b> ist deine Grösse aus der Erstbestellung.`;
     else if (typeof rec === 'string') hint = `Grösse <b>${esc(rec)}</b> haben wir anhand der Erstbestellung für dich ausgesucht. Passt sie nicht? Tipp einfach eine andere an.`;
-    else hint = 'Für diesen Artikel haben wir keine Empfehlung. Bitte wähl deine Grösse.';
+    else hint = opt ? 'Wenn du mitbestellst, wähl bitte deine Grösse.' : 'Für diesen Artikel haben wir keine Empfehlung. Bitte wähl deine Grösse.';
     const abgewaehlt = stand.auswahl[a.id] && !stand.auswahl[a.id].ja && !((r.p + ':' + a.id) in entwurf);
-    mitte = `<p class="hint">${hint}</p>
-      ${abgewaehlt ? '<div class="banner info" style="margin:12px 0 0"><b>AKTUELL: BRAUCH ICH NICHT</b>Tipp eine Grösse an, falls du es doch willst.</div>' : ''}
+    mitte = `${gruppenHinweis}<p class="hint">${hint}</p>
+      ${abgewaehlt ? `<div class="banner info" style="margin:12px 0 0"><b>AKTUELL: ${esc(neinText(a).toUpperCase())}</b>Tipp eine Grösse an, falls du es doch ${opt ? 'mitbestellen willst' : 'brauchst'}.</div>` : ''}
       <p class="label" style="margin-top:16px" id="lbl-gr">Grösse wählen</p>
       <div class="chips" role="radiogroup" aria-labelledby="lbl-gr">
         ${a.groessen.map(g => `<button class="chip" role="radio" aria-checked="${g === wahl}" data-act="groesse" data-wert="${esc(g)}">${esc(g)}${g === rec ? '<span class="badge">EMPFOHLEN</span>' : ''}</button>`).join('')}
       </div>
       <div class="center"><button class="minilink" data-act="panel" style="margin-top:8px">👥 Wie trägt's die Staffel?</button></div>`;
-    knoepfe = `<button class="btn sec" data-act="nein">Brauch ich nicht</button>
-      <button class="btn pri" data-act="ja" ${wahl ? '' : 'disabled'}>${wahl ? 'Passt ▸' : 'Grösse wählen'}</button>`;
+    knoepfe = `<button class="btn sec" data-act="nein">${esc(neinText(a))}</button>
+      <button class="btn pri" data-act="ja" ${wahl ? '' : 'disabled'}>${!wahl ? 'Grösse wählen' : opt ? 'Mitbestellen ▸' : 'Passt ▸'}</button>`;
   } else {
-    mitte = `<p class="hint">Einheitsgrösse – kein Grössenentscheid nötig.</p>
+    mitte = `${gruppenHinweis}<p class="hint">Einheitsgrösse – kein Grössenentscheid nötig.</p>
       <div role="radiogroup" aria-label="${esc(a.name)} bestellen?">
-        <button class="choice" role="radio" aria-checked="${wahl === 'ja'}" data-act="wahl" data-wert="ja"><span class="box">${wahl === 'ja' ? '✓' : ''}</span>Ja, brauch ich</button>
-        <button class="choice" role="radio" aria-checked="${wahl === 'nein'}" data-act="wahl" data-wert="nein"><span class="box">${wahl === 'nein' ? '✓' : ''}</span>Brauch ich nicht</button>
+        <button class="choice" role="radio" aria-checked="${wahl === 'ja'}" data-act="wahl" data-wert="ja"><span class="box">${wahl === 'ja' ? '✓' : ''}</span>${opt ? 'Ja, mitbestellen' : 'Ja, brauch ich'}</button>
+        <button class="choice" role="radio" aria-checked="${wahl === 'nein'}" data-act="wahl" data-wert="nein"><span class="box">${wahl === 'nein' ? '✓' : ''}</span>${esc(neinText(a))}</button>
       </div>`;
     knoepfe = `<button class="btn pri" data-act="weiter" ${wahl ? '' : 'disabled'}>Weiter ▸</button>`;
   }
 
   return `<div class="screen">
-    ${kopf({ zurueck, klein: `Pilot ${pil.name} · Einsatz ${r.n} / ${N()}`, titel: 'Ausrüstung', schritt: r.n })}
+    ${kopf({ zurueck, klein: `Pilot ${pil.name} · Einsatz ${r.n} / ${N()}`, titel: GRUPPE[a.gruppe] || 'Ausrüstung', schritt: r.n })}
     <main class="content">
       ${bild(a)}
       <div class="item-title"><h2>${esc(a.name)}</h2><span class="price">CHF ${chf(a.preis)}</span></div>
@@ -238,14 +248,20 @@ function screenFlugbuch(r) {
   const pil = pilotVon(r.p);
   const stand = laden(r.p);
   const offen = offeneArtikel(stand);
+  let letzteGruppe = null;
   const zeilen = D.artikel.map((a, i) => {
     const s = stand.auswahl[a.id];
     const rec = pil.empfehlung?.[a.id];
     const ziel = `#/p/${r.p}/${i + 1}?r=fb`;
-    if (!s) return `<button class="line open" data-go="${ziel}"><span class="nm">${esc(a.name)}</span><span class="sz">offen</span><span class="pr">–</span></button>`;
-    if (!s.ja) return `<button class="line off" data-go="${ziel}"><span class="nm">${esc(a.name)}</span><span class="sz">brauch ich nicht</span><span class="pr">${chf(a.preis)}</span></button>`;
+    let titel = '';
+    if (a.gruppe && a.gruppe !== letzteGruppe) {
+      letzteGruppe = a.gruppe;
+      titel = `<p class="gruppen-titel">${esc(GRUPPE[a.gruppe] || a.gruppe)}</p>`;
+    }
+    if (!s) return titel + `<button class="line open" data-go="${ziel}"><span class="nm">${esc(a.name)}</span><span class="sz">offen</span><span class="pr">–</span></button>`;
+    if (!s.ja) return titel + `<button class="line off" data-go="${ziel}"><span class="nm">${esc(a.name)}</span><span class="sz">${esc(neinText(a).toLowerCase())}</span><span class="pr">${chf(a.preis)}</span></button>`;
     const abw = a.groessen && typeof rec === 'string' && s.groesse !== rec ? `<span class="dev">✎ Vorgeschlagen war ${esc(rec)}</span>` : '';
-    return `<button class="line" data-go="${ziel}"><span class="nm">${esc(a.name)}${abw}</span><span class="sz">${a.groessen ? esc(s.groesse) : '✓'}</span><span class="pr">${chf(a.preis)}</span></button>`;
+    return titel + `<button class="line" data-go="${ziel}"><span class="nm">${esc(a.name)}${abw}</span><span class="sz">${a.groessen ? esc(s.groesse) : '✓'}</span><span class="pr">${chf(a.preis)}</span></button>`;
   }).join('');
   const schonGesendet = stand.gesendetAm
     ? `<div class="banner info"><b>${stand.geaendert ? 'ÄNDERUNG NOCH NICHT GESENDET' : 'BEREITS GESENDET'}</b>Gesendet am ${esc(zeitText(stand.gesendetAm))}. ${stand.geaendert ? 'Sende nochmals, damit deine Änderung ankommt.' : 'Wenn du etwas änderst, sende einfach nochmals – die alte Bestellung wird ersetzt.'}</div>`
@@ -274,7 +290,7 @@ function bestellText(p) {
   const stand = laden(p);
   const zeilen = D.artikel.map(a => {
     const s = stand.auswahl[a.id];
-    if (!s || !s.ja) return `${a.name}: brauch ich nicht`;
+    if (!s || !s.ja) return `${a.name}: ${neinText(a).toLowerCase()}`;
     const rec = pil.empfehlung?.[a.id];
     const abw = a.groessen && typeof rec === 'string' && s.groesse !== rec ? ` (Vorschlag ${rec})` : '';
     return `${a.name}: ${a.groessen ? s.groesse : 'Ja'} – ${chf(a.preis)}${abw}`;

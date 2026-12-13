@@ -1,6 +1,7 @@
 [
   {
     "id": "hemd",
+    "gruppe": "essentials",
     "name": "Hemd",
     "preis": 18.00,
     "bild": "img/artikel/hemd.svg",
@@ -8,6 +9,7 @@
   },
   {
     "id": "jacke",
+    "gruppe": "essentials",
     "name": "Jacke",
     "preis": 55.00,
     "bild": "img/artikel/jacke.svg",
@@ -15,6 +17,7 @@
   },
   {
     "id": "hosentraeger",
+    "gruppe": "essentials",
     "name": "Hosenträger",
     "preis": 6.50,
     "bild": "img/artikel/hosentraeger.svg",
@@ -22,6 +25,7 @@
   },
   {
     "id": "kappe",
+    "gruppe": "essentials",
     "name": "Kappe",
     "preis": 15.00,
     "bild": "img/artikel/kappe.svg",
@@ -29,6 +33,7 @@
   },
   {
     "id": "abzeichen",
+    "gruppe": "essentials",
     "name": "RAF Abzeichen",
     "preis": 2.00,
     "bild": "img/artikel/abzeichen.svg",
@@ -36,6 +41,7 @@
   },
   {
     "id": "schuhe",
+    "gruppe": "optional",
     "name": "Schuhe",
     "preis": 46.00,
     "bild": "img/artikel/schuhe.svg",
@@ -43,6 +49,7 @@
   },
   {
     "id": "hosen",
+    "gruppe": "optional",
     "name": "Hosen",
     "preis": 63.00,
     "bild": "img/artikel/hosen.svg",
