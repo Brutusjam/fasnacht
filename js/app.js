@@ -177,6 +177,9 @@ function screenArtikel(r) {
   const gruppenHinweis = opt
     ? '<div class="gruppe opt"><b>Optional</b>Kannst du über den Staffelchef mitbestellen – oder selber schauen.</div>'
     : '<div class="gruppe"><b>Grundausrüstung</b>Gehört zum Kostüm – bitte nehmen, ausser du hast es schon.</div>';
+  const artikelHinweis = a.hinweis
+    ? `<div class="banner info" style="margin:12px 0 0"><b>⚠ ACHTUNG</b>${esc(a.hinweis)}</div>`
+    : '';
 
   let mitte, knoepfe;
   if (a.groessen) {
@@ -185,7 +188,7 @@ function screenArtikel(r) {
     else if (typeof rec === 'string') hint = `Grösse <b>${esc(rec)}</b> haben wir anhand der Erstbestellung für dich ausgesucht. Passt sie nicht? Tipp einfach eine andere an.`;
     else hint = opt ? 'Wenn du mitbestellst, wähl bitte deine Grösse.' : 'Für diesen Artikel haben wir keine Empfehlung. Bitte wähl deine Grösse.';
     const abgewaehlt = stand.auswahl[a.id] && !stand.auswahl[a.id].ja && !((r.p + ':' + a.id) in entwurf);
-    mitte = `${gruppenHinweis}<p class="hint">${hint}</p>
+    mitte = `${gruppenHinweis}<p class="hint">${hint}</p>${artikelHinweis}
       ${abgewaehlt ? `<div class="banner info" style="margin:12px 0 0"><b>AKTUELL: ${esc(neinText(a).toUpperCase())}</b>Tipp eine Grösse an, falls du es doch ${opt ? 'mitbestellen willst' : 'brauchst'}.</div>` : ''}
       <p class="label" style="margin-top:16px" id="lbl-gr">Grösse wählen</p>
       <div class="chips" role="radiogroup" aria-labelledby="lbl-gr">
@@ -195,7 +198,7 @@ function screenArtikel(r) {
     knoepfe = `<button class="btn sec" data-act="nein">${esc(neinText(a))}</button>
       <button class="btn pri" data-act="ja" ${wahl ? '' : 'disabled'}>${!wahl ? 'Grösse wählen' : opt ? 'Mitbestellen ▸' : 'Passt ▸'}</button>`;
   } else {
-    mitte = `${gruppenHinweis}<p class="hint">Einheitsgrösse – kein Grössenentscheid nötig.</p>
+    mitte = `${gruppenHinweis}<p class="hint">Einheitsgrösse – kein Grössenentscheid nötig.</p>${artikelHinweis}
       <div role="radiogroup" aria-label="${esc(a.name)} bestellen?">
         <button class="choice" role="radio" aria-checked="${wahl === 'ja'}" data-act="wahl" data-wert="ja"><span class="box">${wahl === 'ja' ? '✓' : ''}</span>${opt ? 'Ja, mitbestellen' : 'Ja, brauch ich'}</button>
         <button class="choice" role="radio" aria-checked="${wahl === 'nein'}" data-act="wahl" data-wert="nein"><span class="box">${wahl === 'nein' ? '✓' : ''}</span>${esc(neinText(a))}</button>
@@ -239,7 +242,7 @@ function staffelPanel(p, a, wahl) {
     <p class="hint" style="margin:0 0 10px">So sind die vorgeschlagenen Grössen in der Staffel verteilt.</p>
     ${zeilen}
     ${ohne.length ? `<div class="dist empty"><span class="sz">?</span><span class="names">Ohne Vorschlag: ${ohne.map(x => esc(x.name) + (x.id === p ? ' (du)' : '')).join(', ')}</span></div>` : ''}
-    <p class="legend">${erst.length ? `<b>★ Erstbestellung</b> – ${esc(erst.join(', '))}. ` : ''}Alle anderen Grössen sind Vorschläge, die wir daraus abgeleitet haben.</p>
+    <p class="legend">${erst.length ? `<b>★ Erstbestellung</b> – ${esc(erst.join(', '))}. ` : ''}Alle anderen Grössen sind Vorschläge, die wir daraus abgeleitet haben.${a.hinweis ? ` <b>${esc(a.hinweis)}</b>` : ''}</p>
     <button class="linkbtn" data-go="#/staffel?p=${esc(p)}">📋 Ganze Grössentabelle ▸</button>
   </section>`;
 }

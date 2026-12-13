@@ -5,7 +5,8 @@
     "name": "Hemd",
     "preis": 18.00,
     "bild": "img/artikel/hemd.svg",
-    "groessen": ["M", "L", "XL", "2XL", "3XL", "4XL"]
+    "groessen": ["M", "L", "XL", "2XL", "3XL", "4XL"],
+    "hinweis": "Das Hemd ist sehr eng geschnitten (asiatische Grössen). Darum ist deine vorgeschlagene Grösse so gross – lieber nicht kleiner wählen."
   },
   {
     "id": "jacke",
