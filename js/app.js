@@ -194,7 +194,7 @@ function screenArtikel(r) {
       <div class="chips" role="radiogroup" aria-labelledby="lbl-gr">
         ${a.groessen.map(g => `<button class="chip" role="radio" aria-checked="${g === wahl}" data-act="groesse" data-wert="${esc(g)}">${esc(g)}${g === rec ? '<span class="badge">EMPFOHLEN</span>' : ''}</button>`).join('')}
       </div>
-      <div class="center"><button class="minilink" data-act="panel" style="margin-top:8px">👥 Wie trägt's die Staffel?</button></div>`;
+      <div class="center"><button class="minilink" data-act="panel" style="margin-top:8px">Die Grössen deiner Staffelmitglieder hier einsehen</button></div>`;
     knoepfe = `<button class="btn sec" data-act="nein">${esc(neinText(a))}</button>
       <button class="btn pri" data-act="ja" ${wahl ? '' : 'disabled'}>${!wahl ? 'Grösse wählen' : opt ? 'Mitbestellen ▸' : 'Passt ▸'}</button>`;
   } else {
