@@ -30,6 +30,7 @@ button:disabled{cursor:not-allowed}
 .head .row{display:flex;align-items:center;gap:12px}
 .head h1{font-family:var(--f-titel);font-weight:400;font-size:22px;letter-spacing:.05em;margin:0;line-height:1.05;text-transform:uppercase}
 .head small{font-family:var(--f-stempel);font-size:13px;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
+.head small .nw{white-space:nowrap}
 .back{width:44px;height:44px;border-radius:50%;border:2px solid var(--messing);background:transparent;display:grid;place-items:center;
   font-size:24px;line-height:1;color:var(--khaki);flex:none;padding:0 0 3px}
 .roundel{width:44px;height:44px;border-radius:50%;flex:none;

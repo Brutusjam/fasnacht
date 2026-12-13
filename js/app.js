@@ -84,7 +84,7 @@ function kopf({ zurueck, klein, titel, schritt, roundel }) {
       D.artikel.map((_, i) => `<i class="${i + 1 < schritt ? 'done' : i + 1 === schritt ? 'now' : schritt > N() ? 'done' : ''}"></i>`).join('') +
       '</div>';
   }
-  return `<header class="head"><div class="row">${links}<div><small>${esc(klein)}</small><h1 tabindex="-1">${esc(titel)}</h1></div></div>${balken}</header>`;
+  return `<header class="head"><div class="row">${links}<div><small>${esc(klein).split(' · ').map(t => `<span class="nw">${t}</span>`).join(' · ')}</small><h1 tabindex="-1">${esc(titel)}</h1></div></div>${balken}</header>`;
 }
 
 function bild(a) {
@@ -140,7 +140,7 @@ function screenStaffel(r) {
   }).join('');
   const erst = erstbesteller();
   return `<div class="screen">
-    ${kopf({ zurueck: r.p ? `#/p/${r.p}/1` : '#/', klein: 'Fliegerstaffel · alle Piloten', titel: 'Grössentabelle' })}
+    ${kopf({ zurueck: r.p ? `#/p/${r.p}/1` : '#/', klein: `${D.config.titel} · alle Piloten`, titel: 'Grössentabelle' })}
     <main class="content">
       ${D.config.begruendung ? `<div class="doc"><p class="label">So haben wir entschieden</p><p>${esc(D.config.begruendung)}</p></div>` : ''}
       <table class="tbl">
