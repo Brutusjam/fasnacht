@@ -52,7 +52,7 @@ Die Clique geht an die Fasnacht als Piloten des 2. Weltkriegs. Kleider und Acces
 | F-14 | Schlägt das Senden fehl (kein Netz), bleibt die Bestellung gespeichert, und es gibt «Nochmals senden» sowie «Als Text kopieren» als Notlösung. |
 | F-15 | Pro Artikel immer genau 1 Stück; keine Mengenwahl. |
 | F-16 | **Grössentabelle der Staffel** (`#/staffel`): die Vorschlagsliste aus dem Excel als Tabelle Pilot × Hemd/Jacke/Schuhe/Hosen. Erstbestellung (Tilt) mit ★ hervorgehoben, eigene Zeile markiert, oben ein kurzer Begründungstext («So haben wir entschieden», Text liefert der Organisator). Erreichbar von der Startseite und aus jedem Artikel-Schritt. |
-| F-17 | **Verteilung pro Artikel**: In jedem Artikel-Schritt mit Grösse öffnet «Die Grössen deiner Staffelmitglieder hier einsehen» ein Panel, das die Vorschläge für diesen Artikel nach Grösse gruppiert zeigt (z. B. Jacke M: Tilt ★, Zipf, Märgi, Tschibr). |
+| F-17 | **Verteilung pro Artikel**: In jedem Artikel-Schritt mit Grösse öffnet «Grössen deiner Kameraden ansehen» ein Panel, das die Vorschläge für diesen Artikel nach Grösse gruppiert zeigt (z. B. Jacke M: Tilt ★, Zipf, Märgi, Tschibr). |
 
 | F-18 | **Grundausrüstung vs. Optional** (`"gruppe"` in `artikel.json`). Grundausrüstung (Hemd, Jacke, Hosenträger, Kappe, RAF Abzeichen, Weisser Schal): Hinweis «bitte nehmen», Abwahl heisst «Hab ich schon». Optional (Schuhe, Hosen): Hinweis «über den Staffelchef mitbestellen oder selber schauen», Knöpfe «Schau ich selber» / «Mitbestellen». Flugbuch gruppiert nach beiden Gruppen. Im Sheet steht bei Abwahl «hat schon» bzw. «selber». |
 | F-19 | Keine Produktfotos: die gezeichneten Illustrationen sind die endgültigen Bilder. |
