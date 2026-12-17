@@ -9,7 +9,7 @@ Mobile Webapp, mit der jeder Pilot seine Kostüm-Bestellung (2.-Weltkrieg-Pilot)
 |---|---|
 | Artikel, Preise, Grössen, Gruppe (`essentials` / `optional`) | `data/artikel.json` |
 | Piloten und Grössen-Vorschläge | `data/piloten.json` |
-| Bestellschluss, Sheet-URL, Begründungstext | `data/config.json` |
+| Titel, Sheet-URL, Begründungstext | `data/config.json` |
 
 ## Google Sheet
 Einrichtung siehe [docs/GOOGLE-SHEET.md](docs/GOOGLE-SHEET.md), Script in [apps-script/Code.gs](apps-script/Code.gs).

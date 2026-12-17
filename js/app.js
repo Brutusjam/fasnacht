@@ -16,14 +16,6 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const chf = n => n.toFixed(2);
 const pilotVon = id => D.piloten.find(p => p.id === id);
 const N = () => D.artikel.length;
-const abgelaufen = () => D.config.bestellschluss && Date.now() > Date.parse(D.config.bestellschluss);
-
-function schlussText() {
-  if (!D.config.bestellschluss) return '';
-  return new Date(D.config.bestellschluss).toLocaleString('de-CH', {
-    weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Zurich'
-  });
-}
 function zeitText(iso) {
   return new Date(iso).toLocaleString('de-CH', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Zurich' });
 }
@@ -95,12 +87,6 @@ function bild(a) {
   </div>`;
 }
 
-function schlussBanner() {
-  return abgelaufen()
-    ? `<div class="banner" role="alert"><b>BESTELLSCHLUSS VORBEI</b>Seit ${esc(schlussText())} können keine Bestellungen mehr gesendet werden. Melde dich direkt beim Staffelchef.</div>`
-    : '';
-}
-
 // ---------- Screens ----------
 function screenStart() {
   const c = D.config;
@@ -112,7 +98,6 @@ function screenStart() {
   return `<div class="screen">
     ${kopf({ roundel: true, klein: `${c.titel} · ${c.untertitel}`, titel: 'Einsatzbefehl' })}
     <main class="content">
-      ${schlussBanner()}
       <div class="doc">
         <span class="stamp" style="position:absolute;right:10px;top:-12px">Streng geheim</span>
         <p class="label">Befehl Nr. 1</p>
@@ -122,7 +107,6 @@ function screenStart() {
       <div class="pilots">${plates}</div>
       <button class="linkbtn" data-go="#/staffel">Grössentabelle der Staffel ▸</button>
     </main>
-    <footer class="bar"><div class="sum" style="margin:0"><span>Bestellschluss</span><b>${esc(schlussText())}</b></div></footer>
   </div>`;
 }
 
@@ -269,11 +253,11 @@ function screenFlugbuch(r) {
   const schonGesendet = stand.gesendetAm
     ? `<div class="banner info"><b>${stand.geaendert ? 'ÄNDERUNG NOCH NICHT GESENDET' : 'BEREITS GESENDET'}</b>Gesendet am ${esc(zeitText(stand.gesendetAm))}. ${stand.geaendert ? 'Sende nochmals, damit deine Änderung ankommt.' : 'Wenn du etwas änderst, sende einfach nochmals – die alte Bestellung wird ersetzt.'}</div>`
     : '';
-  const sperre = offen.length > 0 || abgelaufen();
+  const sperre = offen.length > 0;
   return `<div class="screen">
     ${kopf({ zurueck: `#/p/${r.p}/${N()}`, klein: `Pilot ${pil.name} · Kontrolle`, titel: 'Flugbuch', schritt: N() + 1 })}
     <main class="content">
-      ${schlussBanner()}${schonGesendet}
+      ${schonGesendet}
       <p class="label">Deine Bestellung · Zeile antippen zum Ändern</p>
       <div class="log">${zeilen}</div>
       <div class="total"><span>TOTAL CHF</span><b>${chf(summe(stand))}</b></div>
@@ -305,8 +289,7 @@ function bestellText(p) {
 const FEHLERTEXT = {
   'nicht-eingerichtet': 'Die Funkstation (Google Sheet) ist noch nicht eingerichtet.',
   'netz': 'Keine Verbindung. Prüf deinen Empfang und versuch es nochmals.',
-  'antwort': 'Die Funkstation hat unverständlich geantwortet.',
-  'bestellschluss': 'Der Bestellschluss ist vorbei.'
+  'antwort': 'Die Funkstation hat unverständlich geantwortet.'
 };
 
 function screenSenden(r) {
@@ -329,7 +312,7 @@ function screenSenden(r) {
       <div class="telex">${esc(bestellText(r.p))}</div>
     </main>
     <footer class="bar"><div class="stack">
-      <button class="btn pri" data-act="absenden" ${abgelaufen() ? 'disabled' : ''}>Nochmals senden</button>
+      <button class="btn pri" data-act="absenden">Nochmals senden</button>
       <button class="btn sec" data-act="kopieren">Als Text kopieren</button>
     </div></footer>
   </div>`;
@@ -348,7 +331,7 @@ function screenRoger(r) {
         <span class="stamp" style="position:absolute;bottom:-14px;font-size:22px;background:rgba(241,232,204,.85)">Genehmigt</span>
       </div>
       <h2>ROGER, ${esc(pil.name.toUpperCase())}!</h2>
-      <p style="font-size:16px;line-height:1.5;margin:8px 10px 0">Deine Bestellung ist im Staffelbuch eingetragen. Der Staffelchef bestellt nach dem Bestellschluss für alle gemeinsam.</p>
+      <p style="font-size:16px;line-height:1.5;margin:8px 10px 0">Deine Bestellung ist im Staffelbuch eingetragen. Der Staffelchef bestellt danach für alle gemeinsam.</p>
       <div class="doc" style="margin-top:22px;text-align:left">
         <p class="label">Dein Anteil</p>
         <p style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px">
@@ -441,7 +424,7 @@ function aktion(el) {
   if (act === 'panel') { panelOffen = true; render(); $app.querySelector('.panel button')?.focus(); return; }
   if (act === 'panel-zu') { panelOffen = false; render(); return; }
   if (act === 'kopieren') { kopieren(bestellText(r.p)); return; }
-  if (act === 'absenden') { if (!abgelaufen()) absenden(r.p); return; }
+  if (act === 'absenden') { absenden(r.p); return; }
   if (act === 'reset') {
     if (confirm('Deine Auswahl auf diesem Handy zurücksetzen? Eine bereits gesendete Bestellung bleibt beim Staffelchef bestehen.')) {
       loeschen(r.p);

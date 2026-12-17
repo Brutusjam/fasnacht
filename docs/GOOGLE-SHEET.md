@@ -40,6 +40,6 @@ Schick mir die URL – ich trage sie in `data/config.json` (`"sheetUrl"`) ein un
 - **Zellwerte in *Bestellungen*:** Grösse (z. B. `XL`) oder `Ja` = bestellt · `hat schon` = Grundausrüstung abgewählt · `selber` = optionaler Artikel, besorgt er selbst.
 - **Erneut senden** überschreibt die Zeile des Piloten in *Bestellungen*; *Protokoll* behält jede Übermittlung.
 - **Gesamtbestellung** zählt automatisch pro Artikel und Grösse – das ist deine Vorlage für die Sammelbestellung.
-- **Bestellschluss** prüft das Script selbst (aus `config.json`); danach lehnt es Bestellungen ab.
+- **Bestellschluss** gibt es nicht mehr. Das Script prüft nur noch, wenn in `config.json` ein Feld `bestellschluss` steht – im Moment fehlt es, also nimmt das Script jederzeit Bestellungen an.
 - **Artikel geändert?** Menü **Fliegerstaffel → Blätter neu aufbauen** im Sheet. (Achtung: Spalten in *Bestellungen* folgen der Reihenfolge in `artikel.json`.)
 - **Script geändert?** Bereitstellen → Bereitstellungen verwalten → Bearbeiten (Stift) → Version: *Neue Version* → Bereitstellen. Die URL bleibt gleich.

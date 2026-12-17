@@ -48,7 +48,7 @@ Die Clique geht an die Fasnacht als Piloten des 2. Weltkriegs. Kleider und Acces
 | F-10 | Zwischenstand bleibt beim Neuladen erhalten (localStorage); «Neu beginnen» möglich. |
 | F-11 | Erneutes Senden überschreibt die bisherige Bestellung desselben Piloten (eine gültige Bestellung pro Person). |
 | F-12 | Startseite zeigt pro Pilot «Gemeldet», wenn schon eine Bestellung im Sheet ist (*optional, nice to have*). |
-| F-13 | Ab Bestellschluss (16.12.2026, 23:59) zeigt die App einen Hinweis; Senden wird gesperrt. |
+| F-13 | ~~Ab Bestellschluss zeigt die App einen Hinweis; Senden wird gesperrt.~~ Entfernt am 17.12.2026: Bestellen bleibt ohne Frist möglich. |
 | F-14 | Schlägt das Senden fehl (kein Netz), bleibt die Bestellung gespeichert, und es gibt «Nochmals senden» sowie «Als Text kopieren» als Notlösung. |
 | F-15 | Pro Artikel immer genau 1 Stück; keine Mengenwahl. |
 | F-16 | **Grössentabelle der Staffel** (`#/staffel`): die Vorschlagsliste aus dem Excel als Tabelle Pilot × Hemd/Jacke/Schuhe/Hosen. Erstbestellung (Tilt) mit ★ hervorgehoben, eigene Zeile markiert, oben ein kurzer Begründungstext («So haben wir entschieden», Text liefert der Organisator). Erreichbar von der Startseite und aus jedem Artikel-Schritt. |
